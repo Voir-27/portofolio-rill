@@ -1,0 +1,32 @@
+export const certificates = [
+  {
+    id: "sic-batch8-python",
+    title: "Samsung Innovation Campus Batch 8 — Python Programming",
+    issuer: "PT Samsung Electronics Indonesia",
+    year: 2026,
+    type: "pdf",
+    thumbnail: "/certificates/achievement-cert-thumb.jpg",
+    file: "/certificates/achievement-cert.pdf",
+    tags: ["Python", "Pelatihan"],
+  },
+  {
+    id: "lks-it-network-2026",
+    title: "LKS Jawa Timur ke-34 — IT Network System Administration",
+    issuer: "Dinas Pendidikan Provinsi Jawa Timur",
+    year: 2026,
+    type: "pdf",
+    thumbnail: "/certificates/it-network-admin-thumb.jpg",
+    file: "/certificates/it-network-admin.pdf",
+    tags: ["Networking", "Kompetisi"],
+  },
+  {
+    id: "dicoding-belajar-dasar-ai",
+    title: "Belajar Dasar AI",
+    issuer: "Dicoding Indonesia",
+    year: 2025,
+    type: "pdf",
+    thumbnail: "/certificates/dicoding-course-thumb.jpg",
+    file: "/certificates/dicoding-course.pdf",
+    tags: ["AI", "Kursus"],
+  },
+];
