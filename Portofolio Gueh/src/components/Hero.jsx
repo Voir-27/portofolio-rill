@@ -1,8 +1,5 @@
 import { ArrowDown, Mail } from "lucide-react";
 import { profile } from "../data/profile.js";
-import avatar from "/images/avatar.jpg";;
-// Catatan: Ganti dengan import foto asli jika sudah ada di public/images/avatar.jpg
-// import avatar from "../../../public/images/avatar.jpg";
 
 export default function Hero() {
   return (
@@ -47,7 +44,7 @@ export default function Hero() {
         <div className="justify-self-center md:justify-self-end">
           <div className="relative h-52 w-52 overflow-hidden rounded-full ring-4 ring-blue-500/40 sm:h-64 sm:w-64">
             <img
-              src={avatar}
+              src={profile.avatar}
               alt={`Foto ${profile.name}`}
               className="h-full w-full object-cover"
             />

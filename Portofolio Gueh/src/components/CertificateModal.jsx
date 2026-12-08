@@ -6,10 +6,8 @@ export default function CertificateModal({ cert, onClose }) {
     if (!cert) return;
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
     };
   }, [cert, onClose]);
 
@@ -21,7 +19,7 @@ export default function CertificateModal({ cert, onClose }) {
       aria-modal="true"
       aria-label={cert.title}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
