@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koreksi Lembar Jawaban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Font tidak memblokir render: media=print lalu ditukar saat load. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Lato:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sprite ikon inline, tanpa CDN, tetap jalan offline. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15m7.5-7.5h-15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6.75 7.5V4.5h10.5v3M6.75 16.5H4.5A1.5 1.5 0 013 15V9.75A1.5 1.5 0 014.5 8.25h15A1.5 1.5 0 0121 9.75V15a1.5 1.5 0 01-1.5 1.5h-2.25M6.75 13.5h10.5v6h-10.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 7.5h12M9.5 7.5V6a1.5 1.5 0 011.5-1.5h2A1.5 1.5 0 0114.5 6v1.5M8 7.5l.7 11a1.5 1.5 0 001.5 1.4h3.6a1.5 1.5 0 001.5-1.4l.7-11"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10.5 19.5L3 12l7.5-7.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 018.5 4 8.5 8.5 0 1020 15.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M4.7 4.7l1.4 1.4M17.9 17.9l1.4 1.4M2.5 12h2M19.5 12h2M4.7 19.3l1.4-1.4M17.9 6.1l1.4-1.4"/></symbol>
+  </svg>
+
+  <header class="app">
+    <div class="bar">
+      <button id="navBack" class="btn btn-ghost hidden" type="button" aria-label="Kembali ke daftar paket">
+        <svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg> Kembali
+      </button>
+      <h1>Koreksi Lembar Jawaban</h1>
+      <span class="spacer"></span>
+      <button id="btnTema" class="btn btn-ghost theme-btn" type="button" aria-pressed="false" aria-label="Aktifkan mode gelap">
+        <svg class="ic" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <span class="theme-label">Mode gelap</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stack">
+
+      <!-- Daftar + buat paket -->
+      <section id="view-paket" class="view" aria-labelledby="judulPaket">
+        <div class="card">
+          <h2 id="judulPaket">Buat paket soal</h2>
+          <div class="field">
+            <label for="inNama">Nama paket</label>
+            <input id="inNama" type="text" autocomplete="off" placeholder="Contoh: Ulangan Harian Bab 3">
+          </div>
+          <div class="field">
+            <label for="inJumlah">Jumlah soal (1 sampai 100)</label>
+            <input id="inJumlah" type="number" min="1" max="100" value="20" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label>Pilihan jawaban</label>
+            <div class="seg" role="group" aria-label="Jumlah pilihan jawaban">
+              <button type="button" data-pilihan="ABCD" aria-pressed="true">A B C D</button>
+              <button type="button" data-pilihan="ABCDE" aria-pressed="false">A B C D E</button>
+            </div>
+          </div>
+          <button id="btnBuat" class="btn btn-primary btn-wide" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg> Isi kunci jawaban
+          </button>
+        </div>
+
+        <div class="card">
+          <h2>Paket tersimpan</h2>
+          <p id="paketEmpty" class="muted">Belum ada paket. Buat paket dan isi kunci jawaban untuk memulai.</p>
+          <div id="paketList" class="grid"></div>
+        </div>
+      </section>
+
+      <!-- Input kunci -->
+      <section id="view-kunci" class="view hidden" aria-labelledby="judulKunci">
+        <div class="card">
+          <h2 id="judulKunci">Kunci jawaban</h2>
+          <p class="muted small">Paket: <span id="kunciJudul"></span></p>
+          <p class="hint" id="kunciInfo"></p>
+          <div id="kunciGrid" class="grid"></div>
+          <button id="btnSimpanKunci" class="btn btn-primary btn-wide" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Simpan paket
+          </button>
+        </div>
+      </section>
+
+      <!-- Jawaban siswa -->
+      <section id="view-jawab" class="view hidden" aria-labelledby="judulJawab">
+        <div class="card">
+          <h2 id="judulJawab">Jawaban siswa</h2>
+          <p class="muted small">Paket: <span id="jawabJudul"></span></p>
+          <p class="hint" id="jawabInfo"></p>
+          <div class="actions">
+            <button id="btnKamera" class="btn btn-ghost" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#i-scan"></use></svg> Pindai dengan kamera
+            </button>
+            <button id="btnUnduhLembar" class="btn btn-ghost" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#i-print"></use></svg> Unduh lembar jawaban
+            </button>
+          </div>
+          <div id="jawabGrid" class="grid"></div>
+          <button id="btnKoreksi" class="btn btn-primary btn-wide" type="button">
+            <svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Koreksi
+          </button>
+        </div>
+      </section>
+
+      <!-- Kamera -->
+      <section id="view-kamera" class="view hidden" aria-labelledby="judulKamera">
+        <div class="card">
+          <h2 id="judulKamera">Pindai lembar jawaban</h2>
+          <p class="hint" id="camStatus" role="status">Menyiapkan kamera...</p>
+          <div class="cam">
+            <video id="camVideo" playsinline muted></video>
+            <div id="camGuide" class="guide">
+              <span class="corner tl"></span><span class="corner tr"></span>
+              <span class="corner bl"></span><span class="corner br"></span>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btnAmbil" class="btn btn-primary" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#i-scan"></use></svg> Ambil dan baca
+            </button>
+            <button id="btnTutupKamera" class="btn btn-ghost" type="button">Tutup</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hasil -->
+      <section id="view-hasil" class="view hidden" aria-labelledby="judulHasil">
+        <div class="card">
+          <h2 id="judulHasil">Hasil koreksi</h2>
+          <p class="muted small">Paket: <span id="hasilNama"></span></p>
+          <div style="text-align:center">
+            <div class="score mono" id="hasilSkor" aria-label="Skor">0</div>
+            <p class="hint">Skor 0 sampai 100</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k">Benar</div><div class="v mono" id="hasilBenar">0</div></div>
+            <div class="stat"><div class="k">Salah</div><div class="v mono" id="hasilSalah">0</div></div>
+          </div>
+          <p class="hint" id="hasilKosong"></p>
+          <button id="hasilUlangi" class="btn btn-primary btn-wide" type="button">Koreksi lembar lain</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app">
+    Data paket dan kunci disimpan di perangkat ini (localStorage). Tidak ada server.
+  </footer>
+
+  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
